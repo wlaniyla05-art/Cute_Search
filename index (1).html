@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuteSearch 🌸</title>
+    <style>
+        /* Updated to Light Baby Pink Palette */
+        :root {
+            --light-pink: #fff0f5;  /* Lavender Blush */
+            --baby-pink: #ffdae9;   /* Classic Baby Pink */
+            --cotton-candy: #ffb7d5; /* Slightly darker for text/borders */
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            background-color: var(--light-pink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            /* Heart Cursor */
+            cursor: url('https://cursors-4u.net'), auto;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .logo {
+            font-size: 75px;
+            color: var(--cotton-candy);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px var(--white);
+            letter-spacing: -2px;
+        }
+
+        .logo span { color: #f8bbd0; }
+
+        .search-box-container {
+            position: relative;
+            width: 100%;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 18px 30px;
+            border-radius: 50px;
+            border: 3px solid var(--baby-pink);
+            outline: none;
+            font-size: 18px;
+            background: var(--white);
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--cotton-candy);
+            box-shadow: 0 8px 25px rgba(255, 182, 193, 0.5);
+        }
+
+        /* History Dropdown */
+        .history-dropdown {
+            position: absolute;
+            top: 110%;
+            left: 5%;
+            width: 90%;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: none;
+            text-align: left;
+            overflow: hidden;
+            border: 2px solid var(--light-pink);
+        }
+
+        .history-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            color: #b1919a;
+            border-bottom: 1px solid var(--light-pink);
+            font-size: 16px;
+        }
+
+        .history-item:hover {
+            background-color: var(--light-pink);
+            color: var(--cotton-candy);
+        }
+
+        /* Floating Decorations */
+        .decor {
+            position: absolute;
+            font-size: 45px;
+            user-select: none;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .buttons { margin-top: 30px; }
+        button {
+            background-color: var(--white);
+            border: 2px solid var(--baby-pink);
+            color: var(--cotton-candy);
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 8px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--baby-pink);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="decor" style="top: 15%; left: 15%; animation-delay: 0s;">🦄</div>
+    <div class="decor" style="top: 10%; right: 20%; animation-delay: 1s;">☁️</div>
+    <div class="decor" style="bottom: 20%; left: 10%; animation-delay: 2s;">🍭</div>
+    <div class="decor" style="bottom: 15%; right: 15%; animation-delay: 0.5s;">🍓</div>
+
+    <div class="container">
+        <div class="logo">Cute<span>Search</span></div>
+        
+        <div class="search-box-container">
+            <input type="text" id="searchInput" placeholder="Search for cuteness..." autocomplete="off">
+            
+            <div id="historyDropdown" class="history-dropdown">
+                <!-- You can change these links to anything you want! -->
+                <div class="history-item" onclick="window.location.href='https://tab-101s.oneapp.dev/'">
+                    💕 How do you get tabs on pc
+                </div>
+                <div class="history-item" onclick="window.location.href='https://cute-tube05.oneapp.dev/'">
+                    🍥 CuteTube
+                </div>
+                <div class="history-item" onclick="window.location.href='https://bblue_05.oneapp.dev/'">
+                    🐰 Find a cute website
+                </div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button>Search</button>
+            <button>I'm Feeling Pink</button>
+        </div>
+    </div>
+
+    <script>
+        const input = document.getElementById('searchInput');
+        const history = document.getElementById('historyDropdown');
+
+        input.addEventListener('focus', () => {
+            history.style.display = 'block';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!input.contains(e.target) && !history.contains(e.target)) {
+                history.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
